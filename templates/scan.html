@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ snack.name }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <h1 class="logo">🥗 Snacupp</h1>
+
+        <button class="theme-btn">🌙</button>
+
+    </nav>
+
+
+    <!-- SCAN PAGE -->
+
+    <div class="scan-page">
+
+        <div class="scan-card">
+
+            {% if 'http' in snack.image %}
+                <img src="{{ snack.image }}" alt="{{ snack.name }}">
+            {% else %}
+                <img src="{{ url_for('static', filename='images/' + snack.image) }}"
+                     alt="{{ snack.name }}">
+            {% endif %}
+
+            <h1>{{ snack.name }}</h1>
+
+            <h2>Nutrition Analysis 📊</h2>
+
+            <div class="nutrition-box">
+
+                <p>💪 Protein: {{ snack.protein }}%</p>
+
+                <p>🌾 Fiber: {{ snack.fiber }}%</p>
+
+                <p>🍞 Carbs: {{ snack.carbs }}%</p>
+
+                <p>🥑 Fats: {{ snack.fats }}%</p>
+
+                <p>🍊 Vitamins: {{ snack.vitamins }}%</p>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="nutritionChart"></canvas>
+
+            </div>
+
+            <h2>Benefits ✨</h2>
+
+            <ul>
+
+                {% for benefit in snack.benefits %}
+
+                    <li>{{ benefit }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+            <a href="/dashboard?user={{ username }}">
+
+                <button class="back-btn">
+
+                    ⬅ Back
+                    
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+<script>
+
+const ctx = document.getElementById('nutritionChart');
+
+new Chart(ctx, {
+
+    type: 'pie',
+
+    data: {
+
+        labels: [
+
+            'Protein 💪',
+            'Fiber 🌾',
+            'Carbs 🍞',
+            'Fats 🥑',
+            'Vitamins 🍊'
+
+        ],
+
+        datasets: [{
+
+            data: [
+
+                {{ snack.protein }},
+                {{ snack.fiber }},
+                {{ snack.carbs }},
+                {{ snack.fats }},
+                {{ snack.vitamins }}
+
+            ],
+
+            backgroundColor: [
+
+                '#A8C7A0',
+                '#E9DFC8',
+                '#8C6A5D',
+                '#D6B98C',
+                '#FFD97D'
+
+            ]
+
+        }]
+
+    }
+
+});
+
+</script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

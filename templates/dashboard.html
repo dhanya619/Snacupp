@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snacupp Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <h1 class="logo">🥗 Snacupp</h1>
+
+    <button class="theme-btn">🌞</button>
+
+</nav>
+
+
+<!-- HEADER -->
+
+<section class="dashboard-header">
+
+    <h1>Healthy Snacks For Everyone ✨</h1>
+
+    <h2 class="welcome-user">
+        👋 Welcome, {{ username }}
+    </h2>
+
+    <h3 id="welcomeQuote"></h3>
+
+    <p>
+        Choose healthy snacks based on age and nutrition.
+    </p>
+
+    <form action="/dashboard" method="GET" class="search-form">
+        <input
+            type="hidden"
+            name="user"
+            value="{{ username }}"
+        >
+        <input
+            type="text"
+            name="search"
+            placeholder="Search healthy snacks... 🔍">
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- RECOMMENDED BUTTONS -->
+
+<div class="category-buttons">
+
+    <a href="/dashboard?recommended=Junior&user={{ username }}">
+        <button class="{% if request.args.get('recommended') == 'Junior' %}active-btn{% endif %}">
+            Junior
+        </button>
+    </a>
+
+    <a href="/dashboard?recommended=Teens&user={{ username }}">
+        <button class="{% if request.args.get('recommended') == 'Teens' %}active-btn{% endif %}">
+            Teens
+        </button>
+    </a>
+
+    <a href="/dashboard?recommended=Adults&user={{ username }}">
+        <button class="{% if request.args.get('recommended') == 'Adults' %}active-btn{% endif %}">
+            Adults
+        </button>
+    </a>
+
+    <a href="/dashboard?recommended=Seniors&user={{ username }}">
+        <button class="{% if request.args.get('recommended') == 'Seniors' %}active-btn{% endif %}">
+            Seniors
+        </button>
+    </a>
+
+    <a href="/dashboard?user={{ username }}">
+        <button>
+            All
+        </button>
+    </a>
+
+</div>
+
+
+<!-- SNACK CARDS -->
+
+<div class="snack-container">
+
+    {% for snack in snacks %}
+
+    <div class="snack-card">
+
+        {% if 'http' in snack.image %}
+            <img src="{{ snack.image }}" alt="{{ snack.name }}">
+        {% else %}
+            <img src="{{ url_for('static', filename='images/' + snack.image) }}" alt="{{ snack.name }}">
+        {% endif %}
+
+        <div class="card-content">
+
+            <h2>{{ snack.name }}</h2>
+
+            <p>
+                Recommended For:
+                <strong>{{ snack.recommended }}</strong>
+            </p>
+
+            <div class="card-buttons">
+
+                <a href="/scan/{{ snack.id }}?user={{ username }}">
+                    <button class="scan-btn">
+                        🔍 SCAN
+                    </button>
+                </a>
+
+                <a href="/recipe/{{ snack.id }}?user={{ username }}">
+                    <button class="how-btn">
+                        🍽️ HOW-TO
+                    </button>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+</body>
+
+</html>

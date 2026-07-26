@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ snack.name }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <h1 class="logo">🥗 Snacupp</h1>
+
+        <button class="theme-btn">🌙</button>
+
+    </nav>
+
+
+    <!-- RECIPE PAGE -->
+
+    <div class="recipe-page">
+
+        <div class="recipe-card">
+
+            {% if 'http' in snack.image %}
+                <img src="{{ snack.image }}"
+                     alt="{{ snack.name }}">
+            {% else %}
+                <img src="{{ url_for('static',
+                        filename='images/' + snack.image) }}"
+                     alt="{{ snack.name }}">
+            {% endif %}
+
+            <h1>{{ snack.name }}</h1>
+
+            <h2>Ingredients 🥗</h2>
+
+            <ul>
+
+                {% for item in snack.ingredients %}
+
+                    <li>{{ item }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+            <h2>How To Prepare 👨‍🍳</h2>
+
+            <ol>
+
+                {% for step in snack.steps %}
+
+                    <li>{{ step }}</li>
+
+                {% endfor %}
+
+            </ol>
+
+            <a href="/dashboard?user={{ username }}">
+
+                <button class="back-btn">
+
+                    ⬅ Back To Dashboard
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
